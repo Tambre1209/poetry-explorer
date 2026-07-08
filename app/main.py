@@ -1,9 +1,30 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Request, Form
+from fastapi.templating import Jinja2Templates
 from fastapi.responses import HTMLResponse
+import httpx
 
-app = FastAPI(title="Poetry Explorer")
+app = FastAPI()
+templates = Jinja2Templates(directory="app/templates")
 
+BASE_URL = "https://poetrydb.org"
 
 @app.get("/", response_class=HTMLResponse)
-async def root():
-    return "<h1>Poetry Explorer</h1><p>Skeleton is running.</p>"
+async def index(request: Request):
+    return templates.TemplateResponse("index.html", {"request": request})
+
+@app.post("/search", response_class=HTMLResponse)
+async def search(request: Request, search_type: str = Form(...), query: str = Form(...)):
+    if not query.strip():
+        return templates.TemplateResponse("partials/results.html", {"request": request, "poems": []})
+    
+    # Let HTTPLX handle the URL formation cleanly
+    url = f"{BASE_URL}/{search_type}/{query}"
+    
+    async with httpx.AsyncClient() as client:
+        response = await client.get(url)
+        data = response.json()
+    
+    # Handle PoetryDB's odd 404 response structure
+    poems = data if isinstance(data, list) else []
+    
+    return templates.TemplateResponse("partials/results.html", {"request": request, "poems": poems})
