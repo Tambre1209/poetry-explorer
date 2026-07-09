@@ -3,6 +3,16 @@
 
 A responsive, single page reading interface focused entirely on the typographic layout and structural preservation of classic literature. The application interacts with the public PoetryDB API to provide a clean, enjoyable reading experience.
 
+
+---
+
+## Core Requirements Implemented
+
+- **Search by Author:** Full text lookup against the PoetryDB `/author` endpoint, returning all matching works.
+- **Search by Title:** Full text lookup against the PoetryDB `/title` endpoint, returning all matching works.
+- **Results Display:** Alphabetized list view showing title, author, and line count for every match.
+- **Poem Detail View:** Full text rendering with title, author, and line count metadata, reachable from any result.
+
 ---
 
 ## Choosing FastAPI and HTMX over React
