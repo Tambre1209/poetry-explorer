@@ -7,13 +7,14 @@ A responsive, single page reading interface focused entirely on the typographic 
 
 ## Choosing FastAPI and HTMX over React
 
-The project instructions outline using modern frontend frameworks such as React, Angular, or Vue or other tools with explanations. This application defines a Single Page Application (SPA) as the user experience, not by the tool definition. Thus a backend driven stack composed of FastAPI, Jinja2 templates, and HTMX are used to achieve a single page app.
+The project instructions outline using modern frontend frameworks such as React, Angular, or Vue or other tools with explanations. This application satisfies the SPA requirement through its interaction model rather than by adopting a client side JavaScript framework. Thus a backend driven stack composed of FastAPI, Jinja2 templates, and HTMX are used to achieve a single page app.
 
-### Why this stack fits the problem better than React:
-1. **Structural Immutability:** Poetry requires exact preservation of lineation, stanzas, and typesetting. Text configurations do not change dynamically on the client side once loaded, so serving pre-rendered HTML fragments from the server guarantees visual consistency.
-2. **Performance Footprint:** Introducing a heavy component framework like React adds massive bundle sizes, virtual DOM reconciliation overhead, and client-side hydration lag. 
+### Why this stack was chosen over React:
+1. **Structural Immutability:** Poetry requires exact preservation of lineation, stanza structure, and typography. Once retrieved, poem content is effectively immutable. Rendering HTML on the server guarantees consistent presentation without requiring client side reconstruction of the document.
+2. **Appropriate Complexity:** Client side frameworks excel when applications require complex client side state and rich component interactions. This application primarily renders server sourced documents, making HTMX's HTML over the wire model a simpler architectural fit with less JavaScript and lower client overhead.
 3. **SPA Experience without Bloat:** HTMX intercepts standard browser navigation to perform partial DOM updates using HTML fragment swaps. The user experiences an identical seamless single page transition without the weight of a JavaScript runtime framework.
-4. **Company Alignment** FastAPI, Jinja2, and HTMX are fast, simple, and as an alternative approach to SPA, challenge the status quo with relentless simplicity.
+4. **HTMX is a modern frontend framework:** HTMX was selected because it provides declarative client side behavior through HTML attributes, enabling SPA interactions while keeping rendering on the server. It fulfills the role of the frontend framework in this architecture.
+5. **Company Alignment:** FastAPI, Jinja2, and HTMX are fast, simple, and as an alternative approach to SPA, challenge the status quo with relentless simplicity.
 
 ---
 
