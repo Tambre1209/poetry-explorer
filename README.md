@@ -1,46 +1,63 @@
 # Poetry Explorer
-# Joshua Armendariz
+### Developer: Joshua Armendariz
 
-An elegant, single-page reading canvas built for the PoetryDB API challenge. This application focuses entirely on typographic readability and layout preservation of historic manuscripts, converting raw archive payloads into a focused reading room.
+A responsive, single page reading interface focused entirely on the typographic layout and structural preservation of classic literature. The application interacts with the public PoetryDB API to provide a clean, enjoyable reading experience.
 
-## Technical Stack & Architectural Choices
+---
 
-- **Backend Framework:** FastAPI (Python) - Selected for ultra-low execution overhead, rapid async processing, and native integration with modern asynchronous HTTP clients.
-- **Frontend Architecture:** HTMX - Implemented to achieve single-page application behaviors without JavaScript build complexities or virtual DOM state management overhead. All views swap dynamically into the core canvas container.
-- **Design System:** Tailwind CSS - Employed to create a utility-first typographic layout grid with precise control over structural spacing, responsive dimensions, and line tracking.
-- **Template Engine:** Jinja2 - Handles dynamic content rendering, safe character tracking calculations, and layout hierarchy decisions on the server side.
+## Choosing FastAPI and HTMX over React
 
-## Core Features Implemented
+The project instructions outline using modern frontend frameworks such as React, Angular, or Vue or other tools with explanations. This application defines a Single Page Application (SPA) as the user experience, not by the tool definition. Thus a backend driven stack composed of FastAPI, Jinja2 templates, and HTMX are used to achieve a single page app.
 
-- **Index Exploration & Search:** Full capability to lookup classic text entries by either Author or Title using an interactive frontend dashboard.
-- **Alphabetized Results Feed:** Automated server-side sorting that standardizes raw API payloads into a predictable alphabetical index before compiling the HTML layout.
-- **Complete Reading Detail View:** Comprehensive canvas rendering that displays title records, author credits, verified line metrics, and exact stanza text distributions.
+### Why this stack fits the problem better than React:
+1. **Structural Immutability:** Poetry requires exact preservation of lineation, stanzas, and typesetting. Text configurations do not change dynamically on the client side once loaded, so serving pre-rendered HTML fragments from the server guarantees visual consistency.
+2. **Performance Footprint:** Introducing a heavy component framework like React adds massive bundle sizes, virtual DOM reconciliation overhead, and client-side hydration lag. 
+3. **SPA Experience without Bloat:** HTMX intercepts standard browser navigation to perform partial DOM updates using HTML fragment swaps. The user experiences an identical seamless single page transition without the weight of a JavaScript runtime framework.
+4. **Company Alignment** FastAPI, Jinja2, and HTMX are fast, simple, and as an alternative approach to SPA, challenge the status quo with relentless simplicity.
 
-## Additional Experience & Performance Enhancements
+---
 
-### 1. Efficient API Footprint (In-Memory Runtime Cache)
-To combat the frequent latency lag and server bottlenecks of the public PoetryDB endpoint, an asynchronous dictionary cache sits on the application state layer. Once an index query or specific manuscript loads successfully, the data caches into application memory. Subsequent requests pull instantly in under 2 milliseconds, dramatically optimizing performance during back-and-forth review navigation.
+## AI Collaboration Log
 
-### 2. Guarded Layout Typographic Scaling (Character-Width Aware)
-To prevent horizontal text wrapping from shattering the intentional line composition of classic poetry, a dual-parameter algorithmic check analyzes lines at runtime. The application counts both total vertical lines and the exact string character width of the widest verse. The layout dynamically adapts across 4 distinct text sizing tiers to keep extensive verses unbroken on standard viewports.
+This repository was built using an iterative, AI collaborative workflow to maximize and augment the engineer's efficiency:
 
-### 3. Contextual Search-Aware Pagination Navigation
-The details panel tracks index boundaries dynamically. When a poem is selected out of a list, the navigation block calculates positions to automatically hide boundary actions (such as removing Previous Poem on index zero) and renders a centralized search-state recovery button that restores search query lists with no network delays.
+- **The Engineer:** Set the design goals, prototyped the UI layout in Figma, established the custom color palette, dictated the typographic guardrails, managed git staging operations, reviewed code from the AI Pair Programmer for correctness and intent, and performed manual end-to-end UX testing.
+- **The AI Pair Programmer:** Assisted with rapid route scaffolding, bug fixes, feature development dictated by the Engineer, and helped diagnose a breaking template cache incompatibility between specific versions of Starlette and Jinja2.
 
-### 4. Random Discovery Channel
-An isolated sidebar utility that fetches arbitrary single items from the archive database, operating completely outside normal search indexes with explicit pagination safety omissions.
+---
 
-### 5. Intentional Visual Polish & Interaction States
-- **Top-Panel Progress Indicator:** A high-visibility progress bar anchored to the top container edge that flashes during active async HTMX network cycles.
-- **Negative-Margin Hover Transitions:** List results expand into responsive card containers upon pointer hovering using layout offsets, making choices highly scannable without breaking grid lines.
-- **Dimensional Canvas Separation:** The main viewport features a heavy 45px layered drop shadow combined with a 24px left vertical rounding curve, lifting the reading space cleanly above the sidebar control drawer.
+## Implemented Features
 
-## Local Installation & Initialization
+### 1. In Memory Server Caching
+During development it was discovered that there are frequent periods of high latency and timeout bottlenecks on the public PoetryDB endpoint. A global cache layer interceptor was built on the backend. Successful payloads are retained in memory. Cached search queries and specific poem views load under 2 milliseconds on subsequent clicks, minimizing external server reliance.
 
-1. Ensure Python 3.10 or higher is installed on your local machine.
-2. Clone the repository and navigate to the project workspace directory.
-3. Install required application packages:
+### 2. Typographic Scaling
+Poems wrapping text to the following line breaks the structural intent of the author. The rendering engine measures both total line count and the exact character length of the longest verse line at runtime. The layout scales across four discrete inline font-size tiers to ensure wide lines never wrap awkwardly onto new rows on desktop viewports.
+
+### 3. State-Aware Search Pagination
+When viewing a poem from a search list, the application calculates index boundaries. It automatically suppresses the previous control on the first entry, suppresses the next control on the final entry, and includes a button that recalls the exact search parameter state directly from cache.
+
+### 4. Random Discovery View
+A sidebar link that targets and pulls individual arbitrary works from the archive database. This view completely bypasses standard search index logic and safely hides pagination headers.
+
+### 5. Canvas Design Details
+- **Top Panel Progress Indicator:** A minimal loading bar at the top of the canvas that flashes dynamically on asynchronous HTMX calls.
+- **Negative-Margin Hover Tracking:** Row highlights expand seamlessly via layout offsets, indicating selection without shifting text alignments.
+- **Layered Dimension:** The reading canvas features a left-hand 24px vertical curve combined with a deep drop shadow to lift the text surface above the controller panel.
+
+---
+
+## Installation & Local Execution
+
+1. Ensure Python 3.10 or higher is configured locally.
+2. Clone the repository and navigate to the project directory.
+3. Install the exact pinned dependencies:
    pip install -r requirements.txt
-4. Initiate the local Uvicorn deployment server:
+
+4. Start the local server process:
    uvicorn app.main:app --reload
-5. Launch your browser window and navigate to http://127.0.0.1:8000
+
+5. Open your browser to:
+   http://127.0.0.1:8000
+
+

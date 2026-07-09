@@ -12,7 +12,7 @@
     .htmx-indicator { display: none; }
     .htmx-request .htmx-indicator { display: block; }
     
-    body, h1, h2, h3, nav, button, span, p {
+    body, h1, h2, h3, nav, button, span, p, a {
       font-family: 'DM Serif Display', serif;
     }
     body {
@@ -21,9 +21,53 @@
     .poem-body-text {
       font-family: 'DM Serif Text', serif;
     }
+    
+    #mobile-nav {
+      display: none;
+    }
+
+    @media (max-width: 767px) {
+        body {
+            flex-direction: column !important;
+        }
+        #sidebar {
+            display: none !important;
+        }
+        #mobile-nav {
+            display: flex !important;
+        }
+        main {
+            border-radius: 0 !important;
+            box-shadow: none !important;
+        }
+        #main-content-canvas {
+            padding-left: 1.25rem !important;
+            padding-right: 1.25rem !important;
+            padding-top: 2rem !important;
+            padding-bottom: 2rem !important;
+        }
+    }
   </style>
 </head>
 <body class="flex min-h-screen w-full bg-[#FCF5E5] overflow-x-hidden">
+
+  <header id="mobile-nav" style="background-color: #FCF5E5; padding: 1rem 1.5rem; border-b: 1px solid rgba(28, 27, 26, 0.1); justify-content: space-between; align-items: center;">
+    <span style="font-size: 1.25rem; font-weight: bold; text-transform: uppercase; color: #1C1B1A;">Poetry Explorer</span>
+    <div style="display: flex; gap: 1.25rem; font-size: 0.875rem; font-weight: bold; text-transform: uppercase;">
+      <a href="/" class="text-[#2D4A3E]" style="text-decoration: none;">Search</a>
+      <a 
+        href="javascript:void(0)" 
+        hx-get="/random" 
+        hx-target="#main-content-canvas" 
+        hx-indicator="#loading-spinner" 
+        hx-swap="innerHTML show:window:top" 
+        class="hover:text-[#2D4A3E] transition-colors" 
+        style="color: #1C1B1A; text-decoration: none;"
+      >
+        Random
+      </a>
+    </div>
+  </header>
 
   <aside id="sidebar" class="w-72 bg-[#FCF5E5] px-10 py-12 flex flex-col gap-12 shrink-0 h-screen sticky top-0 border-r border-stone-200/40">
     <div class="flex flex-col gap-4">
@@ -41,7 +85,7 @@
       <a href="/" class="text-[#2D4A3E] hover:opacity-80 transition-opacity">Search</a>
       
       <a 
-        href="#" 
+        href="javascript:void(0)" 
         hx-get="/random"
         hx-target="#main-content-canvas"
         hx-indicator="#loading-spinner"
@@ -52,7 +96,7 @@
       </a>
       
       <a 
-        href="#" 
+        href="javascript:void(0)" 
         hx-get="/about"
         hx-target="#main-content-canvas"
         hx-indicator="#loading-spinner"
@@ -64,7 +108,7 @@
     </nav>
   </aside>
 
-  <main class="flex-1 bg-[#FBF9F4] relative" style="box-shadow: -10px 0 30px -5px rgba(0,0,0,0.05);">
+  <main class="flex-1 bg-[#FBF9F4] rounded-l-3xl relative overflow-hidden" style="box-shadow: -15px 0 45px -5px rgba(0,0,0,0.08);">
     
     <div id="loading-spinner" class="htmx-indicator absolute top-0 left-0 right-0 h-1 bg-[#2D4A3E] animate-pulse z-50"></div>
     
@@ -75,4 +119,3 @@
 
 </body>
 </html>
-
