@@ -1,22 +1,24 @@
-{% if poems %}
+{% if api_error %}
+<div class="text-center py-20 border border-dashed border-stone-200 rounded bg-[#F4F0E6]/30">
+  <p class="italic text-[#722F37] text-lg font-bold">Network Delay</p>
+  <p class="text-xs text-stone-400 mt-2 font-mono">{{ api_error }}</p>
+</div>
+{% elif poems %}
 <div class="space-y-8 animate-fade-in">
-  <!-- Results Count Indicator -->
   <div class="text-xs font-mono uppercase tracking-widest text-[#605E5A] border-b border-stone-200/60 pb-2">
     Found {{ poems|length }} matches in archive
   </div>
   
-  <!-- Index List -->
   <ul class="divide-y divide-stone-200/40">
     {% for poem in poems %}
     <li class="py-4">
       <button 
-        hx-get="/poem?title={{ poem.title|urlencode }}&author={{ poem.author|urlencode }}"
-        hx-target="#search-results-target"
+        hx-get="/poem?title={{ poem.title|urlencode }}&author={{ poem.author|urlencode }}&query={{ query|urlencode }}&search_type={{ search_type|urlencode }}"
+        hx-target="#main-content-canvas"
         hx-indicator="#loading-spinner"
         class="w-full text-left group flex flex-col md:flex-row md:items-baseline md:justify-between gap-2 transition-colors duration-200"
       >
         <div class="space-y-1">
-          <!-- Hovering transitions title to your Deep Maroon accent color -->
           <h3 class="text-xl font-bold text-[#1C1B1A] group-hover:text-[#722F37] transition-colors">
             {{ poem.title }}
           </h3>
@@ -25,7 +27,6 @@
           </p>
         </div>
         
-        <!-- Interactive indicator action link -->
         <span class="text-xs font-mono text-[#605E5A] group-hover:text-[#2D4A3E] transition-colors whitespace-nowrap">
           {{ poem.linecount }} lines <span class="group-hover:translate-x-1 inline-block transition-transform">→</span>
         </span>
@@ -35,7 +36,6 @@
   </ul>
 </div>
 {% else %}
-<!-- Elegant Zero State / No Results Match Layout -->
 <div class="text-center py-20 border border-dashed border-stone-200 rounded bg-[#F4F0E6]/30">
   <p class="italic text-[#605E5A] text-lg">The archives are silent.</p>
   <p class="text-xs text-stone-400 mt-2 font-mono">No matching records found. Verify spelling or switch parameters.</p>

@@ -12,7 +12,6 @@
     .htmx-indicator { display: none; }
     .htmx-request .htmx-indicator { display: block; }
     
-    /* Strict font mappings per your Figma specs */
     body, h1, h2, h3, nav, button, span, p {
       font-family: 'DM Serif Display', serif;
       color: #1C1B1A;
@@ -22,18 +21,9 @@
     }
   </style>
 </head>
-<body class="relative flex min-h-screen bg-[#FCF5E5]">
+<body class="flex min-h-screen w-full bg-[#FCF5E5] overflow-x-hidden">
 
-  <header class="md:hidden fixed top-0 left-0 right-0 h-16 bg-[#FCF5E5] border-b border-stone-200/60 px-4 flex items-center justify-between z-40">
-    <button onclick="document.getElementById('sidebar').classList.toggle('-translate-x-full')" class="text-[#2D4A3E] font-medium tracking-wide uppercase">
-      ✕ Menu
-    </button>
-    <span class="font-semibold text-lg text-[#2D4A3E]">Poetry Explorer</span>
-    <div class="w-6"></div>
-  </header>
-
-  <aside id="sidebar" class="fixed inset-y-0 left-0 w-72 bg-[#FCF5E5] px-10 py-12 transform -translate-x-full transition-transform duration-300 ease-in-out z-30 md:relative md:translate-x-0 flex flex-col gap-12 shrink-0">
-    
+  <aside id="sidebar" class="w-72 bg-[#FCF5E5] px-10 py-12 flex flex-col gap-12 shrink-0 h-screen sticky top-0 border-r border-stone-200/40">
     <div class="flex flex-col gap-4">
       <div class="w-16 h-16 bg-[#2D4A3E] flex items-center justify-center rounded-sm">
         <svg class="w-8 h-8 text-[#FCF5E5]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
@@ -47,13 +37,27 @@
 
     <nav class="flex flex-col gap-6 text-xl">
       <a href="/" class="text-[#2D4A3E] hover:opacity-80 transition-opacity">Search</a>
-      <a href="#" class="hover:text-[#2D4A3E] transition-colors">Random Discover</a>
+      
+      <a 
+        href="#" 
+        hx-get="/random"
+        hx-target="#main-content-canvas"
+        hx-indicator="#loading-spinner"
+        class="hover:text-[#2D4A3E] transition-colors"
+      >
+        Random Discover
+      </a>
+      
       <a href="#" class="hover:text-[#2D4A3E] transition-colors">About</a>
     </nav>
+    
+    <div id="loading-spinner" class="htmx-indicator text-xs font-mono text-stone-400 mt-auto">
+      Searching archive...
+    </div>
   </aside>
 
-  <main class="flex-1 bg-[#FBF9F4] shadow-[-10px_0_30px_-5px_rgba(0,0,0,0.08)] px-8 md:px-20 py-12 pt-24 md:pt-12 min-w-0 z-10">
-    <div class="max-w-3xl mx-auto w-full" id="main-content-canvas">
+  <main class="flex-1 bg-[#FBF9F4]" style="box-shadow: -10px 0 30px -5px rgba(0,0,0,0.05);">
+    <div class="max-w-3xl mx-auto w-full px-12 md:px-20 py-16" id="main-content-canvas">
       {% block content %}{% endblock %}
     </div>
   </main>

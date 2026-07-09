@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "DM Serif Display", serif;
+  --font-text: "DM Serif Text", serif;
+
+  --color-ink: #1C1B1A;
+  --color-accent: #2D4A3E;
+  --color-nav-bg: #FCF5E5;
+  --color-poem-bg: #FBF9F4;
+  --color-meta: #605E5A;
+  --color-next: #722F37;
+  --color-prev: #2D4A3E;
+}
+
+body {
+  font-family: var(--font-display);
+  color: var(--color-ink);
+}
+
+.poem-text {
+  font-family: var(--font-text);
+}

@@ -1,0 +1,39 @@
+<div class="mb-12 border-b border-stone-200/40 pb-8">
+  <form
+    hx-post="/search"
+    hx-target="#search-results-target"
+    hx-indicator="#loading-spinner"
+    class="flex flex-col sm:flex-row gap-3"
+  >
+    <select name="search_type" class="bg-transparent border-b border-stone-400 py-1 px-2 focus:outline-none focus:border-[#2D4A3E] text-base">
+      <option value="author" {% if search_type == 'author' %}selected{% endif %}>Author</option>
+      <option value="title" {% if search_type == 'title' %}selected{% endif %}>Title</option>
+    </select>
+
+    <input
+      type="text"
+      name="query"
+      value="{{ query or '' }}"
+      placeholder="Type poet or title name..."
+      required
+      class="flex-1 bg-transparent border-b border-stone-400 py-1 px-2 focus:outline-none focus:border-[#2D4A3E] placeholder-stone-400 text-lg"
+    />
+
+    <button
+      type="submit"
+      class="text-sm font-bold uppercase tracking-wider text-[#2D4A3E] hover:text-[#722F37] transition-colors px-4 py-1"
+    >
+      Search Archive
+    </button>
+  </form>
+</div>
+
+<div id="search-results-target">
+  {% if poems is not none %}
+    {% include "partials/results.html" %}
+  {% else %}
+    <div class="text-center py-20">
+      <p class="italic text-stone-400 text-lg">Select search indices above to explore the collection.</p>
+    </div>
+  {% endif %}
+</div>
