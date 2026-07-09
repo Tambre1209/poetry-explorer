@@ -14,6 +14,8 @@
     
     body, h1, h2, h3, nav, button, span, p {
       font-family: 'DM Serif Display', serif;
+    }
+    body {
       color: #1C1B1A;
     }
     .poem-body-text {
@@ -43,20 +45,29 @@
         hx-get="/random"
         hx-target="#main-content-canvas"
         hx-indicator="#loading-spinner"
+        hx-swap="innerHTML show:window:top"
         class="hover:text-[#2D4A3E] transition-colors"
       >
         Random Discover
       </a>
       
-      <a href="#" class="hover:text-[#2D4A3E] transition-colors">About</a>
+      <a 
+        href="#" 
+        hx-get="/about"
+        hx-target="#main-content-canvas"
+        hx-indicator="#loading-spinner"
+        hx-swap="innerHTML show:window:top"
+        class="hover:text-[#2D4A3E] transition-colors"
+      >
+        About
+      </a>
     </nav>
-    
-    <div id="loading-spinner" class="htmx-indicator text-xs font-mono text-stone-400 mt-auto">
-      Searching archive...
-    </div>
   </aside>
 
-  <main class="flex-1 bg-[#FBF9F4]" style="box-shadow: -10px 0 30px -5px rgba(0,0,0,0.05);">
+  <main class="flex-1 bg-[#FBF9F4] relative" style="box-shadow: -10px 0 30px -5px rgba(0,0,0,0.05);">
+    
+    <div id="loading-spinner" class="htmx-indicator absolute top-0 left-0 right-0 h-1 bg-[#2D4A3E] animate-pulse z-50"></div>
+    
     <div class="max-w-3xl mx-auto w-full px-12 md:px-20 py-16" id="main-content-canvas">
       {% block content %}{% endblock %}
     </div>
@@ -64,3 +75,4 @@
 
 </body>
 </html>
+

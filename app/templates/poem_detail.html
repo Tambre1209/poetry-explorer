@@ -9,6 +9,7 @@
         hx-get="/poem?title={{ prev_poem.title|urlencode }}&author={{ prev_poem.author|urlencode }}&query={{ query|urlencode }}&search_type={{ search_type|urlencode }}"
         hx-target="#main-content-canvas"
         hx-indicator="#loading-spinner"
+        hx-swap="innerHTML show:window:top"
         class="hover:opacity-80 transition-opacity text-[#2D4A3E] text-lg font-bold"
       >
         Previous Poem
@@ -33,6 +34,7 @@
         hx-get="/poem?title={{ next_poem.title|urlencode }}&author={{ next_poem.author|urlencode }}&query={{ query|urlencode }}&search_type={{ search_type|urlencode }}"
         hx-target="#main-content-canvas"
         hx-indicator="#loading-spinner"
+        hx-swap="innerHTML show:window:top"
         class="hover:opacity-80 transition-opacity text-[#722F37] text-lg font-bold"
       >
         Next Poem
@@ -45,7 +47,7 @@
 
   {% if poem %}
   
-  <div class="text-left max-w-prose py-6">
+  <div class="text-left max-w-full py-6">
     <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-3 text-[#1C1B1A]">
       {{ poem.title }}
     </h1>
@@ -56,22 +58,40 @@
       {{ poem.linecount }} lines
     </p>
 
+    {# Calculate character count of the longest horizontal line #}
+    {% set ns = namespace(max_len=0) %}
+    {% for line in poem.lines %}
+      {% if line|length > ns.max_len %}
+        {% set ns.max_len = line|length %}
+      {% endif %}
+    {% endfor %}
+
     {% set total_lines = poem.linecount|int %}
     
-    {% if total_lines > 150 %}
-    <div class="poem-body-text text-[#1C1B1A] text-left whitespace-pre-wrap selection:bg-[#722F37]/10 text-sm md:text-base leading-normal space-y-2">
+    {# Tier 4: Ultra-wide horizontal lines #}
+    {% if ns.max_len > 60 %}
+    <div class="poem-body-text text-[#1C1B1A] text-left whitespace-pre-wrap selection:bg-[#722F37]/10" style="font-size: 0.85rem !important; line-height: 1.4 !important; letter-spacing: -0.01em;">
       {% for line in poem.lines %}{{ line }}
       {% endfor %}
     </div>
     
-    {% elif total_lines > 60 %}
-    <div class="poem-body-text text-[#1C1B1A] text-left whitespace-pre-wrap selection:bg-[#722F37]/10 text-base md:text-lg leading-relaxed space-y-3">
+    {# Tier 3: Massive line counts or wide rows #}
+    {% elif total_lines > 150 or ns.max_len > 48 %}
+    <div class="poem-body-text text-[#1C1B1A] text-left whitespace-pre-wrap selection:bg-[#722F37]/10" style="font-size: 1.0rem !important; line-height: 1.5 !important;">
       {% for line in poem.lines %}{{ line }}
       {% endfor %}
     </div>
     
+    {# Tier 2: Mid-length content or moderate text rows (Forces Thoreau to scale safely right here) #}
+    {% elif total_lines > 60 or ns.max_len > 35 %}
+    <div class="poem-body-text text-[#1C1B1A] text-left whitespace-pre-wrap selection:bg-[#722F37]/10" style="font-size: 1.2rem !important; line-height: 1.6 !important;">
+      {% for line in poem.lines %}{{ line }}
+      {% endfor %}
+    </div>
+    
+    {# Tier 1: Large typography for short, narrow stanzas #}
     {% else %}
-    <div class="poem-body-text text-[#1C1B1A] text-left whitespace-pre-wrap selection:bg-[#722F37]/10 text-xl md:text-2xl leading-relaxed space-y-4">
+    <div class="poem-body-text text-[#1C1B1A] text-left whitespace-pre-wrap selection:bg-[#722F37]/10" style="font-size: 1.45rem !important; line-height: 1.7 !important;">
       {% for line in poem.lines %}{{ line }}
       {% endfor %}
     </div>
